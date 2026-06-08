@@ -222,6 +222,7 @@
 #include "widgets/textarea/lv_textarea_private.h"
 #include "widgets/tileview/lv_tileview_private.h"
 #include "widgets/win/lv_win_private.h"
+#include "xml/lv_xml_private.h"   /* restored XML loader internals (removed in #9565) */
 
 /*********************
  *      DEFINES

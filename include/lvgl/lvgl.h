@@ -48,6 +48,9 @@
 #include "core/lv_style_properties.h"
 #include "core/lv_timer.h"
 #include "core/lv_translation.h"
+#if LV_USE_XML
+#include "../../src/xml/lv_xml.h"   /* restored XML loader public API (removed in #9565) */
+#endif
 #include "debugging/lv_assert.h"
 #include "debugging/lv_check_arg.h"
 #include "debugging/lv_check_obj.h"
