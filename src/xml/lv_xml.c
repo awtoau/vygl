@@ -828,6 +828,12 @@ static void view_start_element_handler(void * user_data, const char * name, cons
     if(current_parent_p == NULL) {
         if(state->parent == NULL) {
             LV_LOG_ERROR("There is no parent object available for %s. This should never happen.", name);
+            /* Keep the parent stack balanced: `view_end_element_handler` pops
+             * unconditionally on the matching close tag, so we must push one
+             * node here too (NULL), otherwise the stack underflows and every
+             * following element fails the same way. */
+            void ** balance_node = lv_ll_ins_tail(&state->parent_ll);
+            *balance_node = NULL;
             return;
         }
         else {
@@ -891,6 +897,13 @@ static void view_start_element_handler(void * user_data, const char * name, cons
     /* If it isn't a slot either then it is unknown */
     if(state->item == NULL) {
         LV_LOG_WARN("'%s' is not a known widget, element, component, or slot", name);
+        /* Keep the parent stack balanced (see note above): the matching close
+         * tag pops unconditionally, so push the *current* parent here. This
+         * lets the unknown element's own children (if any) still attach to a
+         * valid parent, and prevents the stack from draining — which otherwise
+         * caps rendering at the first unknown element (issue #247). */
+        void ** balance_node = lv_ll_ins_tail(&state->parent_ll);
+        *balance_node = *current_parent_p;
         return;
     }
 
