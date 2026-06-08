@@ -387,6 +387,14 @@ typedef struct _lv_translation_pack_t lv_translation_pack_t;
 typedef struct _lv_draw_eve_unit_t lv_draw_eve_unit_t;
 #endif
 
+#if LV_USE_XML
+/* XML loader opaque types — forward-declared centrally (restored with the
+ * loader; the headers moved src/misc -> include/lvgl in PR #10041). */
+typedef struct _lv_xml_component_scope_t lv_xml_component_scope_t;
+typedef struct _lv_xml_parser_state_t lv_xml_parser_state_t;
+typedef struct _lv_xml_load_t lv_xml_load_t;
+#endif
+
 #endif /*__ASSEMBLY__*/
 
 /**********************

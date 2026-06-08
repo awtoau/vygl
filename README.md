@@ -1,3 +1,5 @@
+> **awtoau/vygl — LVGL with the runtime XML UI loader restored.** Upstream removed the XML parser/loader in [PR #9565](https://github.com/lvgl/lvgl/pull/9565) (moved to paid LVGL Pro). This fork reverts that removal and re-adapts the loader to current `master` (after the `include/lvgl/` header reorg, [#10041](https://github.com/lvgl/lvgl/pull/10041)). Enable it with `LV_USE_XML 1` + `LV_USE_OBJ_NAME 1`. The exact, minimal change set is the `restore-xml-loader` branch / its PR (one revert + a handful of re-wiring fixes). Otherwise tracks upstream LVGL unchanged.
+
 <p align="right">
   <b>English</b> | <a href="./docs/README_zh.md">中文</a> | <a href="./docs/README_pt_BR.md">Português do Brasil</a> | <a href="./docs/README_jp.md">日本語</a> | <a href="./docs/README_he.md">עברית</a>
 </p>
