@@ -96,6 +96,13 @@ static lv_image_align_t image_align_to_enum(const char * txt)
     if(lv_streq("center", txt)) return LV_IMAGE_ALIGN_CENTER;
     if(lv_streq("stretch", txt)) return LV_IMAGE_ALIGN_STRETCH;
     if(lv_streq("tile", txt)) return LV_IMAGE_ALIGN_TILE;
+    /* FIT-TO-CELL auto-transform modes (awto-vyvanse #331): the upstream
+     * lv_image enum has CONTAIN/CONTAIN_DOWNSCALE/COVER but the XML mapper
+     * never exposed them. CONTAIN = aspect-preserved fit WITHIN the box,
+     * centred (letterboxed) — the canonical vy_image scaling. */
+    if(lv_streq("contain", txt)) return LV_IMAGE_ALIGN_CONTAIN;
+    if(lv_streq("contain_downscale", txt)) return LV_IMAGE_ALIGN_CONTAIN_DOWNSCALE;
+    if(lv_streq("cover", txt)) return LV_IMAGE_ALIGN_COVER;
 
     LV_LOG_WARN("%s is an unknown value for image align", txt);
     return 0; /*Return 0 in lack of a better option. */
